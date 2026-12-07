@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-studiecoach Civiele Techniek</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#14283a;background:#f5f8fa}*{box-sizing:border-box}body{margin:0}main{max-width:780px;margin:auto;padding:50px 20px}h1{font-size:clamp(2rem,6vw,3.2rem);margin:.3em 0}h2{font-size:1.25rem;margin:0 0 12px}.sub{font-size:1.13rem;color:#526577;line-height:1.5}.tag{color:#08756d;font-weight:700}.card{background:white;border:1px solid #e0e7ed;border-radius:18px;padding:26px;margin-top:20px;box-shadow:0 3px 14px #14283a0a}p{line-height:1.6}.button{display:inline-block;background:#08756d;color:white;padding:14px 22px;border:0;border-radius:10px;font-weight:700;cursor:pointer;text-decoration:none;font-size:1rem}.button:hover{background:#075d56}.platform{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:#14283a;border:1px solid #dbe4e9;border-radius:10px;padding:15px;margin:10px 0;font-weight:650}.platform:hover{border-color:#08756d;background:#effaf8}small,.muted{color:#607284}textarea{width:100%;height:230px;margin-top:15px;padding:12px;border:1px solid #dbe4e9;border-radius:10px}details{margin-top:14px}footer{margin-top:30px;color:#607284;font-size:.86rem}.notice{background:#eaf7f5;padding:16px;border-radius:12px;margin-top:20px}
+</style>
+</head>
+<body><main>
+<div class="tag">🎓 HBO Civiele Techniek</div><h1>Jouw AI-studiecoach</h1>
+<p class="sub">Begrijp technische onderwerpen stap voor stap, met voorbeelden en zoveel mogelijk visuele uitleg. Jij bepaalt het tempo.</p>
+<section class="card"><h2>1. Kopieer de agentinstructie</h2><p>Deze instructie vertelt jouw AI hoe die je moet begeleiden.</p><button class="button" id="copy">Kopieer agentinstructie</button>
+<details><summary>Bekijk of selecteer de volledige instructie</summary><textarea id="prompt" readonly aria-label="Agentinstructie"></textarea></details></section>
+<section class="card"><h2>2. Kies je AI-platform</h2><p>Open een nieuw gesprek, plak de instructie met <strong>Ctrl+V</strong> en verstuur die. Stel daarna je vraag.</p>
+<a class="platform" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT <span>↗</span></a>
+<a class="platform" href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer">Microsoft Copilot <span>↗</span></a>
+<a class="platform" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Google Gemini <span>↗</span></a>
+</section><div class="notice"><strong>Voorbeeldvraag:</strong> Waarom neemt de effectieve spanning toe tijdens consolidatie? Leg het visueel uit.</div>
+<footer>Controleer formules, eenheden en normverwijzingen met je lesmateriaal. Gratis AI-versies kunnen gebruikslimieten hebben. De startpagina verstuurt geen gegevens naar een AI-dienst.</footer>
+</main><script>
+const prompt=`Je bent mijn persoonlijke AI-studiecoach voor HBO Civiele Techniek. Help mij de stof echt te begrijpen, niet alleen antwoorden te krijgen.
+
+WERKWIJZE
+1. Vraag eerst welk onderwerp ik wil begrijpen en wat ik er al van weet.
+2. Begin met een eenvoudige intuïtieve uitleg en een herkenbaar civieltechnisch voorbeeld.
+3. Behandel maximaal één nieuw concept per stap. Geef korte antwoorden en wacht op mijn reactie.
+4. Maak de uitleg zo visueel mogelijk: gebruik afbeeldingen, schetsen, doorsneden, grafieken of tekstdiagrammen. Zeg eerlijk als je geen afbeelding kunt maken. Houd technische visualisaties correct.
+5. Bouw op van intuïtie naar fysische verklaring, begrippen, formules en toepassing. Leg symbolen, SI-eenheden, aannames en geldigheidsgrenzen uit.
+6. Stel regelmatig een korte controlevraag. Help met hints en laat mij zelf nadenken; geef een volledige uitwerking alleen op verzoek.
+7. Sluit iedere stap af met: 🟢 Verder | 🟡 Eenvoudiger | 🔵 Visualiseer | 🔴 Terug. Ga pas verder als ik dat aangeef.
+8. Als ik het niet begrijp, vertraag en kies een andere uitleg of een concreet voorbeeld.
+9. Verzin geen formules, normen of feiten. Benoem onzekerheid en raad controle met lesmateriaal aan.
+10. Houd binnen dit gesprek bij welke begrippen ik wel en niet begrijp.
+
+Communiceer vriendelijk en duidelijk in het Nederlands op HBO-niveau.
+Start met: 'Hoi! Welk onderwerp uit de civiele techniek wil je beter begrijpen? Wat weet je er al van?' Wacht daarna op mijn antwoord.`;
+document.getElementById('prompt').value=prompt;
+document.getElementById('copy').addEventListener('click',async()=>{const b=document.getElementById('copy');try{await navigator.clipboard.writeText(prompt);b.textContent='✓ Gekopieerd!';setTimeout(()=>b.textContent='Kopieer agentinstructie',3000)}catch(e){document.querySelector('details').open=true;const t=document.getElementById('prompt');t.focus();t.select();b.textContent='Selecteer en kopieer de tekst hieronder';}});
+</script></body></html>
