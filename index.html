@@ -4,44 +4,49 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI-studiecoach Civiele Techniek</title>
 <style>
-:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#14283a;background:#f5f8fa}*{box-sizing:border-box}body{margin:0}main{max-width:780px;margin:auto;padding:42px 20px}h1{font-size:clamp(2rem,6vw,3.2rem);margin:.3em 0}h2{font-size:1.25rem;margin:0 0 12px}.sub{font-size:1.13rem;color:#526577;line-height:1.5}.tag{color:#08756d;font-weight:700}.card{background:white;border:1px solid #e0e7ed;border-radius:18px;padding:26px;margin-top:20px;box-shadow:0 3px 14px #14283a0a}p{line-height:1.6}.platform{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;color:#14283a;border:1px solid #dbe4e9;border-radius:10px;padding:17px;margin:12px 0;font-weight:700}.platform:hover,.platform:focus-visible{border-color:#08756d;background:#effaf8}.platform small{display:block;font-weight:400;color:#607284;margin-top:4px}.privacy{background:#f0f9f4;border-color:#b9dfc9}textarea{width:100%;height:230px;margin-top:15px;padding:12px;border:1px solid #dbe4e9;border-radius:10px}details{margin-top:14px}footer{margin-top:30px;color:#607284;font-size:.86rem}.notice{background:#eaf7f5;padding:16px;border-radius:12px;margin-top:20px}.status{color:#086e65;font-weight:650;min-height:1.5em}.button{border:1px solid #08756d;background:white;color:#08756d;border-radius:9px;padding:10px 14px;cursor:pointer;font-weight:650}
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#14283a;background:#f5f8fa}*{box-sizing:border-box}body{margin:0}main{max-width:780px;margin:auto;padding:42px 20px}h1{font-size:clamp(2rem,6vw,3.2rem);margin:.3em 0}h2{font-size:1.25rem;margin:0 0 12px}.sub{font-size:1.13rem;color:#526577;line-height:1.5}.tag{color:#08756d;font-weight:700}.card{background:white;border:1px solid #e0e7ed;border-radius:18px;padding:26px;margin-top:20px;box-shadow:0 3px 14px #14283a0a}p{line-height:1.6}.platform{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;color:#14283a;border:1px solid #dbe4e9;border-radius:10px;padding:17px;margin:12px 0;font-weight:700}.platform:hover,.platform:focus-visible{border-color:#08756d;background:#effaf8}.platform small{display:block;font-weight:400;color:#607284;margin-top:4px}.privacy{background:#f0f9f4;border-color:#b9dfc9}textarea{width:100%;height:230px;margin-top:15px;padding:12px;border:1px solid #dbe4e9;border-radius:10px}details{margin-top:14px}footer{margin-top:30px;color:#607284;font-size:.86rem}.status{color:#086e65;font-weight:650;min-height:1.5em}.button{border:1px solid #08756d;background:white;color:#08756d;border-radius:9px;padding:10px 14px;cursor:pointer;font-weight:650}.disabled{opacity:.5;pointer-events:none}.error{color:#a52a2a}
 </style>
 </head>
 <body><main>
 <div class="tag">🎓 HBO Civiele Techniek</div><h1>Jouw AI-studiecoach</h1>
 <p class="sub">Kies je AI en begin met leren. De studiecoach helpt je stap voor stap, zo visueel mogelijk en in je eigen tempo.</p>
 <section class="card"><h2>1. Kies je AI-studiecoach</h2>
-<p><strong>Je hoeft de agentinstructie niet zelf te kopieren.</strong> Bij ChatGPT wordt de instructie via de link meegestuurd. Bij de andere AI-platformen wordt deze automatisch naar je klembord gekopieerd: plak daar nog eenmaal met <strong>Ctrl+V</strong> (of op mobiel: Plakken) en verstuur.</p>
-<a class="platform" id="chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><span>🚀 Start met ChatGPT<small>Instructie wordt automatisch in de link meegestuurd; druk zo nodig op Verzenden.</small></span><span>↗</span></a>
-<a class="platform copy-link" href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer"><span>Microsoft Copilot<small>Instructie wordt automatisch gekopieerd. Plak deze in de chat.</small></span><span>↗</span></a>
-<a class="platform copy-link" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer"><span>Google Gemini<small>Instructie wordt automatisch gekopieerd. Plak deze in de chat.</small></span><span>↗</span></a>
-<a class="platform privacy copy-link" href="https://lumo.proton.me/" target="_blank" rel="noopener noreferrer"><span>🔒 Proton Lumo AI<small>Privacyvriendelijke optie. Instructie wordt gekopieerd; plak deze in de chat.</small></span><span>↗</span></a>
+<p><strong>Je hoeft de instructie niet vooraf te kopiëren.</strong> Bij ChatGPT wordt deze via de link meegestuurd. Bij de andere AI-platformen wordt deze bij het klikken gekopieerd: plak daar nog eenmaal met <strong>Ctrl+V</strong> (of op mobiel: Plakken) en verstuur.</p>
+<p id="loadstatus" role="status">Agentinstructie laden...</p>
+<a class="platform disabled" id="chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" aria-disabled="true"><span>🚀 Start met ChatGPT<small>Instructie wordt via de link meegestuurd; druk zo nodig op Verzenden.</small></span><span>↗</span></a>
+<a class="platform copy-link disabled" href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer" aria-disabled="true"><span>Microsoft Copilot<small>Instructie wordt gekopieerd. Plak deze in de chat.</small></span><span>↗</span></a>
+<a class="platform copy-link disabled" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" aria-disabled="true"><span>Google Gemini<small>Instructie wordt gekopieerd. Plak deze in de chat.</small></span><span>↗</span></a>
+<a class="platform privacy copy-link disabled" href="https://lumo.proton.me/" target="_blank" rel="noopener noreferrer" aria-disabled="true"><span>🔒 Proton Lumo AI<small>Privacyvriendelijke optie. Instructie wordt gekopieerd; plak deze in de chat.</small></span><span>↗</span></a>
 <p id="status" class="status" role="status" aria-live="polite"></p>
-<details><summary>Werkt automatisch kopieren niet?</summary><p>Kopieer de instructie met de knop hieronder en plak deze zelf in je AI.</p><button class="button" id="copy">Kopieer agentinstructie</button><textarea id="prompt" readonly aria-label="Agentinstructie"></textarea></details>
+<details><summary>Instructie bekijken of handmatig kopiëren</summary><p>Gebruik onderstaande knop als automatisch kopiëren niet werkt.</p><button class="button" id="copy" disabled>Kopieer agentinstructie</button><textarea id="prompt" readonly aria-label="Agentinstructie"></textarea></details>
 </section>
 <section class="card"><h2>2. Stel je vraag</h2><p>Bijvoorbeeld: <em>Waarom neemt de effectieve spanning toe tijdens consolidatie? Leg het visueel uit.</em></p><p>Typ <strong>Verder</strong>, <strong>Eenvoudiger</strong>, <strong>Visualiseer</strong> of <strong>Terug</strong> om je eigen tempo te bepalen.</p></section>
-<footer>Controleer formules, eenheden en normverwijzingen met je lesmateriaal. Gratis AI-versies kunnen gebruikslimieten hebben. De startpagina verstuurt zelf geen chatgegevens.</footer>
+<footer>Controleer belangrijke formules, eenheden en normverwijzingen. Gratis AI-versies kunnen gebruikslimieten hebben. De startpagina verstuurt zelf geen chatgegevens.</footer>
 </main><script>
-const prompt=`Je bent mijn persoonlijke AI-studiecoach voor HBO Civiele Techniek. Help mij de stof echt te begrijpen, niet alleen antwoorden te krijgen.
-
-WERKWIJZE
-1. Vraag eerst welk onderwerp ik wil begrijpen en wat ik er al van weet.
-2. Begin met een eenvoudige intuïtieve uitleg en een herkenbaar civieltechnisch voorbeeld.
-3. Behandel maximaal één nieuw concept per stap. Geef korte antwoorden en wacht op mijn reactie.
-4. Maak de uitleg zo visueel mogelijk: gebruik afbeeldingen, schetsen, doorsneden, grafieken of tekstdiagrammen. Zeg eerlijk als je geen afbeelding kunt maken. Houd technische visualisaties correct.
-5. Bouw op van intuïtie naar fysische verklaring, begrippen, formules en toepassing. Leg symbolen, SI-eenheden, aannames en geldigheidsgrenzen uit.
-6. Stel regelmatig een korte controlevraag. Help met hints en laat mij zelf nadenken; geef een volledige uitwerking alleen op verzoek.
-7. Sluit iedere stap af met: 🟢 Verder | 🟡 Eenvoudiger | 🔵 Visualiseer | 🔴 Terug. Ga pas verder als ik dat aangeef.
-8. Als ik het niet begrijp, vertraag en kies een andere uitleg of een concreet voorbeeld.
-9. Verzin geen formules, normen of feiten. Benoem onzekerheid en raad controle met lesmateriaal aan.
-10. Houd binnen dit gesprek bij welke begrippen ik wel en niet begrijp.
-
-Communiceer vriendelijk en duidelijk in het Nederlands op HBO-niveau.
-Start met: 'Hoi! Welk onderwerp uit de civiele techniek wil je beter begrijpen? Wat weet je er al van?' Wacht daarna op mijn antwoord.`;
+let promptText='';
 const status=document.getElementById('status');
-document.getElementById('prompt').value=prompt;
-document.getElementById('chatgpt').href='https://chatgpt.com/?q='+encodeURIComponent(prompt);
-async function copyPrompt(){try{await navigator.clipboard.writeText(prompt);status.textContent='✓ Instructie gekopieerd! Plak deze met Ctrl+V in je AI-chat.';return true}catch(e){document.querySelector('details').open=true;const t=document.getElementById('prompt');t.focus();t.select();status.textContent='Automatisch kopieren lukte niet. Selecteer en kopieer de instructie hieronder.';return false}}
-for(const a of document.querySelectorAll('.copy-link')){a.addEventListener('click',()=>{void copyPrompt()})}
+const loadstatus=document.getElementById('loadstatus');
+const promptBox=document.getElementById('prompt');
+const chatgpt=document.getElementById('chatgpt');
+async function loadPrompt(){
+ try{
+  const response=await fetch('./agent-instructie.md',{cache:'no-cache'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  promptText=(await response.text()).trim();
+  if(!promptText)throw new Error('Leeg bestand');
+  promptBox.value=promptText;
+  chatgpt.href='https://chatgpt.com/?q='+encodeURIComponent(promptText);
+  for(const a of document.querySelectorAll('.platform')){a.classList.remove('disabled');a.removeAttribute('aria-disabled')}
+  document.getElementById('copy').disabled=false;
+  loadstatus.textContent='✓ Studiecoach is klaar voor gebruik.';
+ }catch(error){loadstatus.textContent='De agentinstructie kon niet worden geladen. Controleer of agent-instructie.md naast index.html staat.';loadstatus.classList.add('error');console.error(error)}
+}
+async function copyPrompt(){
+ if(!promptText)return;
+ try{await navigator.clipboard.writeText(promptText);status.textContent='✓ Instructie gekopieerd! Plak deze in je AI-chat.'}
+ catch(error){document.querySelector('details').open=true;promptBox.focus();promptBox.select();status.textContent='Automatisch kopiëren lukte niet. Kopieer de geselecteerde instructie hieronder.'}
+}
+for(const a of document.querySelectorAll('.copy-link'))a.addEventListener('click',()=>{void copyPrompt()});
 document.getElementById('copy').addEventListener('click',()=>{void copyPrompt()});
+void loadPrompt();
 </script></body></html>
